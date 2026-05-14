@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin — BonePets</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Nunito:wght@400;500;600;700&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #F4F6F9;
+  --surface: #FFFFFF;
+  --nav:     #1A1A1A;
+  --accent:  #FFE737;
+  --acc-d:   #CCBA00;
+  --text:    #1C1208;
+  --text-2:  #6B5C40;
+  --border:  #E2E8F0;
+  --red:     #C0392B;
+  --green:   #27AE60;
+  --radius:  6px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:0.02em;}
+a{color:inherit;text-decoration:none;}
+
+/* ─ LOGIN ─ */
+#login-screen {
+  min-height:100vh; display:flex; align-items:center; justify-content:center;
+  background: var(--nav);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg fill='%23F5C400' opacity='0.04'%3E%3Ccircle cx='20' cy='30' r='11'/%3E%3Ccircle cx='20' cy='50' r='11'/%3E%3Ccircle cx='60' cy='30' r='11'/%3E%3Ccircle cx='60' cy='50' r='11'/%3E%3Crect x='20' y='28' width='40' height='24' rx='3'/%3E%3C/g%3E%3C/svg%3E");
+}
+.login-box {
+  background: var(--surface); border-radius: 8px; padding: 2.5rem 2rem;
+  width: 100%; max-width: 380px; box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  border-top: 4px solid var(--accent);
+}
+.login-logo { height: 90px; display: block; margin: 0 auto 1.5rem; }
+.login-box h1 { font-size: 1.4rem; text-align: center; margin-bottom: 0.4rem; }
+.login-box p  { font-size: 0.85rem; color: var(--text-2); text-align: center; margin-bottom: 2rem; }
+.login-field { margin-bottom: 1.25rem; }
+.login-field label { display: block; font-family: 'Raleway', sans-serif; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-2); margin-bottom: 0.4rem; }
+.login-field input { width: 100%; padding: 0.7rem 1rem; border: 2px solid var(--border); border-radius: var(--radius); font-family: 'Nunito', sans-serif; font-size: 0.95rem; outline: none; transition: border-color 0.2s; }
+.login-field input:focus { border-color: var(--accent); }
+.login-btn { width: 100%; padding: 0.8rem; background: var(--accent); color: var(--nav); border: 2px solid var(--acc-d); border-radius: var(--radius); font-family: 'Oswald', sans-serif; font-size: 1rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; transition: opacity 0.15s; }
+.login-btn:hover  { opacity: 0.88; }
+.login-btn:active { opacity: 0.75; }
+.login-error { display: none; background: #FDECEC; color: var(--red); border: 1px solid #F5C6CB; border-radius: var(--radius); padding: 0.6rem 1rem; font-size: 0.85rem; margin-top: 1rem; text-align: center; }
+.login-error.show { display: block; }
+
+/* ─ PANEL ─ */
+#admin-panel { display: none; min-height: 100vh; }
+
+.admin-layout { display: flex; min-height: 100vh; }
+
+/* Sidebar */
+.sidebar {
+  width: 240px; flex-shrink: 0; background: var(--nav);
+  display: flex; flex-direction: column;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+}
+.sidebar-logo { padding: 1.25rem 1.25rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.sidebar-logo img { height: 64px; display: block; margin: 0 auto; }
+.sidebar-title { text-align: center; font-family: 'Raleway', sans-serif; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,252,245,0.4); margin-top: 0.5rem; }
+
+.sidebar-nav { padding: 1.25rem 0.75rem; flex: 1; }
+.sidebar-nav button {
+  display: flex; align-items: center; gap: 0.7rem;
+  width: 100%; padding: 0.7rem 1rem; margin-bottom: 0.3rem;
+  background: transparent; border: none; border-radius: var(--radius);
+  font-family: 'Raleway', sans-serif; font-size: 0.82rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: rgba(255,252,245,0.6); cursor: pointer; text-align: left;
+  transition: background 0.15s, color 0.15s;
+}
+.sidebar-nav button:hover { background: rgba(255,255,255,0.06); color: rgba(255,252,245,0.9); }
+.sidebar-nav button.active { background: var(--accent); color: var(--nav); }
+.sidebar-nav button svg { flex-shrink: 0; }
+
+.sidebar-footer { padding: 1rem 0.75rem; border-top: 1px solid rgba(255,255,255,0.1); }
+.sidebar-footer a { display: block; font-family: 'Raleway', sans-serif; font-size: 0.78rem; font-weight: 600; color: rgba(255,252,245,0.5); margin-bottom: 0.4rem; transition: color 0.2s; }
+.sidebar-footer a:hover { color: var(--accent); }
+.btn-logout { width: 100%; margin-top: 0.5rem; padding: 0.55rem; background: rgba(192,57,43,0.15); border: 1px solid rgba(192,57,43,0.3); border-radius: var(--radius); color: #E74C3C; font-family: 'Raleway', sans-serif; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; transition: background 0.15s; }
+.btn-logout:hover { background: rgba(192,57,43,0.3); }
+
+/* Main */
+.admin-main { flex: 1; padding: 2rem; overflow-x: hidden; }
+.admin-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem; }
+.admin-topbar h1 { font-size: 1.8rem; color: var(--text); }
+.admin-topbar .badge-count { background: var(--red); color: #fff; font-family: 'Raleway', sans-serif; font-size: 0.7rem; font-weight: 700; padding: 0.15rem 0.5rem; border-radius: 999px; margin-left: 0.4rem; }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* Stats */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
+.stat-card { background: var(--surface); border-radius: var(--radius); padding: 1.5rem; border-left: 4px solid var(--accent); box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.stat-label { font-family: 'Raleway', sans-serif; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-2); margin-bottom: 0.4rem; }
+.stat-value { font-family: 'Oswald', sans-serif; font-size: 2.5rem; font-weight: 700; color: var(--text); line-height: 1; }
+.stat-card.red  { border-left-color: var(--red); }
+.stat-card.red .stat-value { color: var(--red); }
+.stat-card.green { border-left-color: var(--green); }
+.stat-card.green .stat-value { color: var(--green); }
+
+/* Tables */
+.table-wrap { background: var(--surface); border-radius: var(--radius); box-shadow: 0 1px 4px rgba(0,0,0,0.06); overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+thead { background: var(--nav); color: var(--accent); }
+thead th { padding: 0.9rem 1rem; font-family: 'Raleway', sans-serif; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; text-align: left; white-space: nowrap; }
+tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--bg); }
+td { padding: 0.85rem 1rem; vertical-align: middle; }
+.td-name { font-weight: 600; color: var(--text); max-width: 200px; }
+.td-price { font-family: 'Raleway', sans-serif; font-weight: 700; color: var(--acc-d); white-space: nowrap; }
+.td-cat { font-family: 'Raleway', sans-serif; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-2); }
+.td-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+/* Buttons table */
+.btn-sm { padding: 0.3rem 0.7rem; border-radius: 4px; border: none; cursor: pointer; font-family: 'Raleway', sans-serif; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; transition: opacity 0.15s; }
+.btn-edit   { background: var(--accent); color: var(--nav); }
+.btn-delete { background: var(--red); color: #fff; }
+.btn-sm:hover { opacity: 0.82; }
+
+/* Toggle stock */
+.stock-toggle { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+.stock-toggle input { display: none; }
+.toggle-track { width: 36px; height: 20px; background: #CBD5E0; border-radius: 999px; position: relative; transition: background 0.2s; }
+.stock-toggle input:checked + .toggle-track { background: var(--green); }
+.toggle-thumb { position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; background: #fff; border-radius: 50%; transition: transform 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+.stock-toggle input:checked + .toggle-track .toggle-thumb { transform: translateX(16px); }
+.toggle-label { font-family: 'Raleway', sans-serif; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--text-2); }
+
+/* Toolbar above table */
+.table-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
+.table-toolbar h2 { font-size: 1.3rem; }
+.btn-add { padding: 0.55rem 1.2rem; background: var(--nav); color: var(--accent); border: 2px solid var(--accent); border-radius: var(--radius); font-family: 'Oswald', sans-serif; font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; transition: opacity 0.15s; }
+.btn-add:hover  { opacity: 0.88; }
+.btn-add:active { opacity: 0.75; }
+
+/* Search */
+.search-input { padding: 0.5rem 0.9rem; border: 2px solid var(--border); border-radius: var(--radius); font-family: 'Nunito', sans-serif; font-size: 0.88rem; outline: none; min-width: 220px; }
+.search-input:focus { border-color: var(--accent); }
+
+/* Modal */
+.modal-backdrop {
+  display: none; position: fixed; inset: 0;
+  background: rgba(44,26,14,0.55); z-index: 500;
+  align-items: center; justify-content: center; padding: 1rem;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: var(--surface); border-radius: 8px; padding: 2rem;
+  width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.25);
+  border-top: 4px solid var(--accent);
+}
+.modal h2 { font-size: 1.4rem; margin-bottom: 1.5rem; }
+.modal-footer { display: flex; gap: 0.75rem; margin-top: 1.5rem; justify-content: flex-end; }
+.form-group { margin-bottom: 1.1rem; }
+.form-group label { display: block; font-family: 'Raleway', sans-serif; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-2); margin-bottom: 0.35rem; }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 0.65rem 0.9rem; border: 2px solid var(--border);
+  border-radius: var(--radius); font-family: 'Nunito', sans-serif; font-size: 0.92rem;
+  outline: none; transition: border-color 0.2s; background: var(--surface); color: var(--text);
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); }
+.form-group textarea { resize: vertical; min-height: 80px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+/* Messages */
+.msg-unread { background: #FFFDF0; }
+.msg-badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 3px; font-family: 'Raleway', sans-serif; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.msg-badge.new  { background: var(--accent); color: var(--nav); }
+.msg-badge.read { background: var(--border); color: var(--text-2); }
+.msg-text { max-width: 280px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text-2); font-size: 0.85rem; }
+
+/* File input */
+input[type="file"] { padding: 0.45rem; border: 2px dashed var(--border); border-radius: var(--radius); width: 100%; font-family: 'Nunito', sans-serif; font-size: 0.85rem; cursor: pointer; background: var(--bg); }
+input[type="file"]:hover { border-color: var(--accent); }
+.thumb-cell img { width: 48px; height: 48px; object-fit: cover; border-radius: 4px; border: 1px solid var(--border); display: block; }
+.card-preview { display: none; position: relative; width: 100%; height: 160px; margin-top: 0.75rem; border: 2px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--bg); }
+.card-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-preview-label { position: absolute; bottom: 0.4rem; left: 0.4rem; background: rgba(0,0,0,0.55); color: #fff; font-family: 'Raleway',sans-serif; font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.15rem 0.45rem; border-radius: 2px; pointer-events: none; }
+.pos-controls { display: none; margin-top: 0.85rem; padding: 0.85rem 1rem; background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius); }
+.pos-controls-title { font-family: 'Raleway',sans-serif; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-2); margin-bottom: 0.65rem; }
+.pos-row { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.45rem; }
+.pos-row:last-child { margin-bottom: 0; }
+.pos-lbl { font-family: 'Raleway',sans-serif; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-2); width: 34px; flex-shrink: 0; }
+.pos-row input[type="range"] { flex: 1; accent-color: var(--accent); cursor: pointer; }
+.pos-val { font-family: 'Nunito',sans-serif; font-size: 0.75rem; color: var(--text-2); width: 34px; text-align: right; flex-shrink: 0; }
+
+/* Confirm */
+.confirm-msg { background: #FDECEC; color: var(--red); border: 1px solid #F5C6CB; border-radius: var(--radius); padding: 0.75rem 1rem; font-size: 0.88rem; margin-top: 0.5rem; display: none; }
+.confirm-msg.show { display: block; }
+
+/* Alert toast */
+.toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--nav); color: var(--accent); font-family: 'Raleway', sans-serif; font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.75rem 1.25rem; border-radius: var(--radius); border-left: 4px solid var(--accent); box-shadow: 4px 4px 0 rgba(0,0,0,0.25); opacity: 0; transform: translateY(16px); transition: opacity 0.3s, transform 0.3s; z-index: 600; pointer-events: none; }
+.toast.show { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 768px) {
+  .sidebar { width: 200px; }
+  .admin-main { padding: 1.25rem; }
+  .form-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 580px) {
+  .admin-layout { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: static; }
+  .sidebar-nav { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.75rem; }
+  .sidebar-nav button { width: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- ─ LOGIN ─ -->
+<div id="login-screen">
+  <div class="login-box">
+    <img src="logo.png" alt="BonePets" class="login-logo" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<p style=\'font-family:Oswald,sans-serif;font-size:2rem;font-weight:700;text-transform:uppercase;text-align:center;color:#FFE737;margin-bottom:1.5rem;\'>BonePets</p>')">
+    <h1>Panel Admin</h1>
+    <p>Ingresá con tu contraseña para continuar</p>
+    <form id="login-form">
+      <div class="login-field">
+        <label for="pwd">Contraseña</label>
+        <input type="password" id="pwd" placeholder="••••••••" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="login-btn">Ingresar →</button>
+      <div id="login-error" class="login-error">Contraseña incorrecta. Intentá de nuevo.</div>
+    </form>
+  </div>
+</div>
+
+<!-- ─ PANEL ─ -->
+<div id="admin-panel">
+  <div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <img src="logo.png" alt="BonePets" onerror="this.style.display='none';this.nextElementSibling.style.display='block'" style="display:block;">
+        <span style="display:none;font-family:'Oswald',sans-serif;font-size:1.5rem;font-weight:700;text-transform:uppercase;color:var(--accent);text-align:center;">BonePets</span>
+        <p class="sidebar-title">Panel de administración</p>
+      </div>
+      <nav class="sidebar-nav">
+        <button onclick="showTab('dashboard')" id="tab-btn-dashboard" class="active">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="9" y="1" width="6" height="6" rx="1"/><rect x="1" y="9" width="6" height="6" rx="1"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg>
+          Dashboard
+        </button>
+        <button onclick="showTab('productos')" id="tab-btn-productos">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="14" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M4 5h8M4 8h6M4 11h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Productos
+        </button>
+        <button onclick="showTab('mensajes')" id="tab-btn-mensajes">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="2" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M4 14l2-2h4l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Mensajes <span class="badge-count" id="unread-badge" style="display:none">0</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="index.html" target="_blank">← Ver sitio</a>
+        <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="admin-main">
+
+      <!-- DASHBOARD -->
+      <div id="tab-dashboard" class="tab-content active">
+        <div class="admin-topbar">
+          <h1>Dashboard</h1>
+        </div>
+        <div class="stats-grid" id="stats-grid"></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th></tr></thead>
+            <tbody id="dash-products-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PRODUCTOS -->
+      <div id="tab-productos" class="tab-content">
+        <div class="admin-topbar">
+          <h1>Productos</h1>
+          <button class="btn-add" onclick="openProductModal()">+ Agregar producto</button>
+        </div>
+        <div class="table-toolbar">
+          <input type="text" class="search-input" id="prod-search" placeholder="Buscar producto…" oninput="renderProductsTable()">
+          <select class="search-input" id="prod-cat-filter" style="min-width:160px;" onchange="renderProductsTable()">
+            <option value="">Todas las categorías</option>
+            <option value="masticables">Masticables</option>
+            <option value="deshidratados">Deshidratados</option>
+            <option value="premios">Premios</option>
+            <option value="combos">Combos</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Foto</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Destacado</th><th>Acciones</th></tr></thead>
+            <tbody id="products-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MENSAJES -->
+      <div id="tab-mensajes" class="tab-content">
+        <div class="admin-topbar">
+          <h1>Mensajes</h1>
+          <button class="btn-sm btn-delete" onclick="clearAllMessages()" style="padding:0.45rem 1rem;font-size:0.78rem;">Borrar todos</button>
+        </div>
+        <div class="table-toolbar">
+          <input type="text" class="search-input" id="msg-search" placeholder="Buscar mensaje…" oninput="renderMessagesTable()">
+          <select class="search-input" id="msg-filter" style="min-width:160px;" onchange="renderMessagesTable()">
+            <option value="">Todos</option>
+            <option value="new">No leídos</option>
+            <option value="read">Leídos</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Estado</th><th>Fecha</th><th>Nombre</th><th>Email</th><th>Tipo</th><th>Mensaje</th><th>Acciones</th></tr></thead>
+            <tbody id="messages-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- MODAL PRODUCTO -->
+<div class="modal-backdrop" id="product-modal-backdrop">
+  <div class="modal">
+    <h2 id="modal-title">Agregar producto</h2>
+    <form id="product-form">
+      <input type="hidden" id="prod-id">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="prod-nombre">Nombre *</label>
+          <input type="text" id="prod-nombre" required placeholder="Nombre del producto">
+        </div>
+        <div class="form-group">
+          <label for="prod-cat">Categoría *</label>
+          <select id="prod-cat" required>
+            <option value="">Seleccioná…</option>
+            <option value="masticables">Masticables</option>
+            <option value="deshidratados">Deshidratados</option>
+            <option value="premios">Premios</option>
+            <option value="combos">Combos</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="prod-desc">Descripción corta *</label>
+        <textarea id="prod-desc" rows="2" required placeholder="Descripción visible en la card"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="prod-detalle">Detalle (acordeón)</label>
+        <textarea id="prod-detalle" rows="3" placeholder="Detalle completo del producto"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="prod-precio">Precio (ARS) *</label>
+          <input type="number" id="prod-precio" min="0" required placeholder="3500">
+        </div>
+        <div class="form-group">
+          <label for="prod-badges">Badges (separados por coma)</label>
+          <input type="text" id="prod-badges" placeholder="DENTAL, SIN CONSERVANTES">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Foto del producto</label>
+        <input type="file" id="prod-imagen-file" accept="image/jpeg,image/png,image/webp,image/gif">
+        <div style="margin-top:0.5rem;font-family:'Raleway',sans-serif;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-2);">— o pegá una URL —</div>
+        <input type="url" id="prod-imagen-url" placeholder="https://..." style="margin-top:0.4rem;">
+        <div class="card-preview" id="prod-card-preview">
+          <img id="prod-preview-img" src="" alt="vista previa">
+          <span class="card-preview-label">Vista previa de card</span>
+        </div>
+        <div class="pos-controls" id="prod-pos-controls">
+          <p class="pos-controls-title">Ajustar encuadre</p>
+          <div class="pos-row">
+            <span class="pos-lbl">Horiz</span>
+            <input type="range" id="pos-x" min="0" max="100" value="50">
+            <span class="pos-val" id="pos-x-val">50%</span>
+          </div>
+          <div class="pos-row">
+            <span class="pos-lbl">Vert</span>
+            <input type="range" id="pos-y" min="0" max="100" value="50">
+            <span class="pos-val" id="pos-y-val">50%</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-group" style="display:flex;align-items:center;gap:0.75rem;padding-top:0.25rem;">
+        <label class="stock-toggle">
+          <input type="checkbox" id="prod-destacado">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+        </label>
+        <span style="font-family:'Raleway',sans-serif;font-size:0.78rem;font-weight:700;text-transform:uppercase;color:var(--text-2);">Destacado en home</span>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-sm" style="background:var(--border);color:var(--text);padding:0.5rem 1.2rem;" onclick="closeProductModal()">Cancelar</button>
+        <button type="submit" class="btn-sm btn-edit" style="padding:0.5rem 1.4rem;font-size:0.82rem;">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+<script>
+/* ─ ─ ─ CONFIG ─ ─ ─ */
+const ADMIN_PWD = 'bonepets2024';
+
+/* ─ ─ ─ AUTH ─ ─ ─ */
+document.getElementById('login-form').addEventListener('submit', e => {
+  e.preventDefault();
+  if (document.getElementById('pwd').value === ADMIN_PWD) {
+    sessionStorage.setItem('bp_admin', '1');
+    showPanel();
+  } else {
+    document.getElementById('login-error').classList.add('show');
+    document.getElementById('pwd').value = '';
+    document.getElementById('pwd').focus();
+  }
+});
+
+function logout() {
+  sessionStorage.removeItem('bp_admin');
+  document.getElementById('admin-panel').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('pwd').value = '';
+}
+
+function showPanel() {
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('admin-panel').style.display = 'block';
+  renderDashboard();
+  renderProductsTable();
+  renderMessagesTable();
+  updateUnreadBadge();
+}
+
+if (sessionStorage.getItem('bp_admin') === '1') showPanel();
+
+/* ─ ─ ─ TABS ─ ─ ─ */
+function showTab(name) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.sidebar-nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  document.getElementById('tab-btn-' + name).classList.add('active');
+}
+
+/* ─ ─ ─ TOAST ─ ─ ─ */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+/* ─ ─ ─ DASHBOARD ─ ─ ─ */
+function renderDashboard() {
+  const prods = getProductos();
+  const msgs  = JSON.parse(localStorage.getItem('bp_messages') || '[]');
+  const unread = msgs.filter(m => !m.leido).length;
+
+  document.getElementById('stats-grid').innerHTML = `
+    <div class="stat-card">
+      <p class="stat-label">Total productos</p>
+      <p class="stat-value">${prods.length}</p>
+    </div>
+    <div class="stat-card" style="border-left-color:#3498DB;">
+      <p class="stat-label">Mensajes sin leer</p>
+      <p class="stat-value" style="color:#3498DB;">${unread}</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-label">Total mensajes</p>
+      <p class="stat-value">${msgs.length}</p>
+    </div>
+  `;
+
+  document.getElementById('dash-products-body').innerHTML = prods.map(p => `
+    <tr>
+      <td class="td-name">${p.nombre}</td>
+      <td class="td-cat">${p.categoria}</td>
+      <td class="td-price">${formatPrecio(p.precio)}</td>
+    </tr>`).join('');
+}
+
+/* ─ ─ ─ PRODUCTS TABLE ─ ─ ─ */
+function renderProductsTable() {
+  const q   = (document.getElementById('prod-search')?.value || '').toLowerCase();
+  const cat = document.getElementById('prod-cat-filter')?.value || '';
+  let prods = getProductos().filter(p =>
+    (!q   || p.nombre.toLowerCase().includes(q)) &&
+    (!cat || p.categoria === cat)
+  );
+
+  document.getElementById('products-table-body').innerHTML = prods.length
+    ? prods.map(p => `
+      <tr>
+        <td class="thumb-cell">${p.imagen ? `<img src="${p.imagen}" alt="${p.nombre}">` : '<span style="font-size:0.7rem;color:var(--text-2);">—</span>'}</td>
+        <td class="td-name">${p.nombre}</td>
+        <td class="td-cat">${p.categoria}</td>
+        <td class="td-price">${formatPrecio(p.precio)}</td>
+        <td>
+          <label class="stock-toggle">
+            <input type="checkbox" ${p.destacado ? 'checked' : ''} onchange="toggleDestacado(${p.id}, this.checked)">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+        </td>
+        <td class="td-actions">
+          <button class="btn-sm btn-edit"   onclick="openProductModal(${p.id})">Editar</button>
+          <button class="btn-sm btn-delete" onclick="deleteProduct(${p.id})">Borrar</button>
+        </td>
+      </tr>`).join('')
+    : '<tr><td colspan="5" style="text-align:center;padding:2rem;color:var(--text-2);font-family:\'Raleway\',sans-serif;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.1em;">No hay productos.</td></tr>';
+}
+
+function toggleDestacado(id, val) {
+  const prods = getProductos().map(p => p.id === id ? {...p, destacado: val} : p);
+  saveProductos(prods);
+  showToast(val ? 'Marcado como destacado' : 'Quitado de destacados');
+}
+
+function deleteProduct(id) {
+  if (!confirm('¿Eliminar este producto? Esta acción no se puede deshacer.')) return;
+  const prods = getProductos().filter(p => p.id !== id);
+  saveProductos(prods);
+  renderProductsTable();
+  renderDashboard();
+  showToast('Producto eliminado');
+}
+
+/* ─ ─ ─ PRODUCT MODAL ─ ─ ─ */
+let _currentImg = '';
+let _posX = 50, _posY = 50;
+
+function _showImgPreview(src) {
+  const preview = document.getElementById('prod-card-preview');
+  const img     = document.getElementById('prod-preview-img');
+  const controls = document.getElementById('prod-pos-controls');
+  if (src) {
+    img.src = src;
+    _applyPos();
+    preview.style.display  = 'block';
+    controls.style.display = 'block';
+  } else {
+    preview.style.display  = 'none';
+    controls.style.display = 'none';
+    img.src = '';
+  }
+}
+
+function _applyPos() {
+  document.getElementById('prod-preview-img').style.objectPosition = `${_posX}% ${_posY}%`;
+  document.getElementById('pos-x-val').textContent = `${_posX}%`;
+  document.getElementById('pos-y-val').textContent = `${_posY}%`;
+  document.getElementById('pos-x').value = _posX;
+  document.getElementById('pos-y').value = _posY;
+}
+
+document.getElementById('pos-x').addEventListener('input', e => {
+  _posX = Number(e.target.value);
+  _applyPos();
+});
+document.getElementById('pos-y').addEventListener('input', e => {
+  _posY = Number(e.target.value);
+  _applyPos();
+});
+
+function openProductModal(id) {
+  const modal = document.getElementById('product-modal-backdrop');
+  document.getElementById('product-form').reset();
+  _currentImg = '';
+  _posX = 50; _posY = 50;
+  _showImgPreview('');
+  if (id) {
+    const p = getProductos().find(p => p.id === id);
+    if (!p) return;
+    document.getElementById('modal-title').textContent = 'Editar producto';
+    document.getElementById('prod-id').value           = p.id;
+    document.getElementById('prod-nombre').value       = p.nombre;
+    document.getElementById('prod-cat').value          = p.categoria;
+    document.getElementById('prod-desc').value         = p.descripcion;
+    document.getElementById('prod-detalle').value      = p.detalle || '';
+    document.getElementById('prod-precio').value       = p.precio;
+    document.getElementById('prod-badges').value       = (p.badges||[]).map(b=>b[0]).join(', ');
+    document.getElementById('prod-destacado').checked  = !!p.destacado;
+    if (p.imagen) {
+      _currentImg = p.imagen;
+      document.getElementById('prod-imagen-url').value = p.imagen.startsWith('data:') ? '' : p.imagen;
+      if (p.objectPosition) {
+        const parts = p.objectPosition.split(' ');
+        _posX = parseInt(parts[0]) || 50;
+        _posY = parseInt(parts[1]) || 50;
+      }
+      _showImgPreview(p.imagen);
+    }
+  } else {
+    document.getElementById('modal-title').textContent = 'Agregar producto';
+    document.getElementById('prod-id').value = '';
+  }
+  modal.classList.add('open');
+  modal.addEventListener('click', e => { if (e.target === modal) closeProductModal(); }, { once: true });
+}
+
+function closeProductModal() {
+  document.getElementById('product-modal-backdrop').classList.remove('open');
+  _currentImg = '';
+}
+
+document.getElementById('prod-imagen-file').addEventListener('change', e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const blobUrl = URL.createObjectURL(file);
+  const tmp = new Image();
+  tmp.onload = () => {
+    const MAX = 700;
+    let w = tmp.width, h = tmp.height;
+    if (w > MAX || h > MAX) {
+      if (w >= h) { h = Math.round(h * MAX / w); w = MAX; }
+      else         { w = Math.round(w * MAX / h); h = MAX; }
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    canvas.getContext('2d').drawImage(tmp, 0, 0, w, h);
+    URL.revokeObjectURL(blobUrl);
+    _currentImg = canvas.toDataURL('image/jpeg', 0.78);
+    _posX = 50; _posY = 50;
+    document.getElementById('prod-imagen-url').value = '';
+    _showImgPreview(_currentImg);
+  };
+  tmp.onerror = () => { URL.revokeObjectURL(blobUrl); alert('No se pudo leer la imagen.'); };
+  tmp.src = blobUrl;
+});
+
+document.getElementById('prod-imagen-url').addEventListener('input', e => {
+  const url = e.target.value.trim();
+  _currentImg = url;
+  _posX = 50; _posY = 50;
+  _showImgPreview(url || '');
+});
+
+document.getElementById('product-form').addEventListener('submit', e => {
+  e.preventDefault();
+  const id = document.getElementById('prod-id').value;
+  const badgesRaw = document.getElementById('prod-badges').value;
+  const badges = badgesRaw ? badgesRaw.split(',').map((b,i) => [b.trim().toUpperCase(), i === 0 ? 'yellow' : 'dark']) : [];
+  const imgUrl = document.getElementById('prod-imagen-url').value.trim();
+  const imagen = _currentImg || imgUrl || undefined;
+  const objectPosition = imagen ? `${_posX}% ${_posY}%` : undefined;
+  const data = {
+    nombre:      document.getElementById('prod-nombre').value.trim(),
+    categoria:   document.getElementById('prod-cat').value,
+    descripcion: document.getElementById('prod-desc').value.trim(),
+    detalle:     document.getElementById('prod-detalle').value.trim(),
+    precio:      Number(document.getElementById('prod-precio').value),
+    badges,
+    imagen,
+    objectPosition,
+    destacado: document.getElementById('prod-destacado').checked,
+  };
+  let prods = getProductos();
+  if (id) {
+    prods = prods.map(p => p.id === Number(id) ? {...p, ...data} : p);
+    showToast('Producto actualizado');
+  } else {
+    const newId = Math.max(0, ...prods.map(p => p.id)) + 1;
+    prods = [...prods, { id: newId, ...data }];
+    showToast('Producto agregado');
+  }
+  saveProductos(prods);
+  closeProductModal();
+  renderProductsTable();
+  renderDashboard();
+});
+
+/* ─ ─ ─ MESSAGES ─ ─ ─ */
+function updateUnreadBadge() {
+  const msgs   = JSON.parse(localStorage.getItem('bp_messages') || '[]');
+  const unread = msgs.filter(m => !m.leido).length;
+  const badge  = document.getElementById('unread-badge');
+  if (unread > 0) { badge.style.display = 'inline'; badge.textContent = unread; }
+  else { badge.style.display = 'none'; }
+}
+
+function renderMessagesTable() {
+  const q      = (document.getElementById('msg-search')?.value || '').toLowerCase();
+  const filter = document.getElementById('msg-filter')?.value || '';
+  let msgs = JSON.parse(localStorage.getItem('bp_messages') || '[]').filter(m =>
+    (!q      || m.nombre.toLowerCase().includes(q) || m.email.toLowerCase().includes(q) || m.msg.toLowerCase().includes(q)) &&
+    (!filter || (filter === 'new' ? !m.leido : m.leido))
+  );
+
+  document.getElementById('messages-table-body').innerHTML = msgs.length
+    ? msgs.map(m => `
+      <tr class="${!m.leido ? 'msg-unread' : ''}">
+        <td><span class="msg-badge ${!m.leido ? 'new' : 'read'}">${!m.leido ? 'Nuevo' : 'Leído'}</span></td>
+        <td style="white-space:nowrap;color:var(--text-2);font-size:0.85rem;">${m.fecha||''}</td>
+        <td style="font-weight:600;">${m.nombre}</td>
+        <td><a href="mailto:${m.email}" style="color:var(--acc-d);text-decoration:underline;font-size:0.85rem;">${m.email}</a></td>
+        <td class="td-cat">${tipoLabel(m.tipo)}</td>
+        <td class="msg-text" title="${m.msg}">${m.msg}</td>
+        <td class="td-actions">
+          ${!m.leido ? `<button class="btn-sm btn-edit" onclick="markRead(${m.id})">Marcar leído</button>` : ''}
+          <button class="btn-sm btn-delete" onclick="deleteMessage(${m.id})">Borrar</button>
+        </td>
+      </tr>`).join('')
+    : '<tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--text-2);font-family:\'Raleway\',sans-serif;font-size:0.82rem;text-transform:uppercase;letter-spacing:0.1em;">No hay mensajes.</td></tr>';
+}
+
+function tipoLabel(t) {
+  return { comprar:'Quiero comprar', distribuidor:'Pet shop / Dist.', duda:'Duda' }[t] || t || '—';
+}
+
+function markRead(id) {
+  const msgs = JSON.parse(localStorage.getItem('bp_messages') || '[]').map(m => m.id === id ? {...m, leido: true} : m);
+  localStorage.setItem('bp_messages', JSON.stringify(msgs));
+  renderMessagesTable();
+  renderDashboard();
+  updateUnreadBadge();
+}
+
+function deleteMessage(id) {
+  if (!confirm('¿Eliminar este mensaje?')) return;
+  const msgs = JSON.parse(localStorage.getItem('bp_messages') || '[]').filter(m => m.id !== id);
+  localStorage.setItem('bp_messages', JSON.stringify(msgs));
+  renderMessagesTable();
+  renderDashboard();
+  updateUnreadBadge();
+  showToast('Mensaje eliminado');
+}
+
+function clearAllMessages() {
+  if (!confirm('¿Eliminar TODOS los mensajes? No se puede deshacer.')) return;
+  localStorage.removeItem('bp_messages');
+  renderMessagesTable();
+  renderDashboard();
+  updateUnreadBadge();
+  showToast('Mensajes eliminados');
+}
+</script>
+</body>
+</html>

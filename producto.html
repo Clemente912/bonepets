@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Producto | BonePets</title>
+  <meta id="page-desc" name="description" content="Snacks naturales para perros — BonePets">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="product">
+  <meta property="og:site_name" content="BonePets — Snacks Naturales para Perros">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Raleway:wght@400;500;600;700&display=swap">
+  <link rel="icon" href="logo.png">
+  <meta name="theme-color" content="#FFE737">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ─ breadcrumb ─ */
+    .breadcrumb { padding: 0.85rem 0; font-family: 'Raleway', sans-serif; font-size: 0.78rem; font-weight: 600; color: var(--text-2); }
+    .breadcrumb a { color: var(--text-2); text-decoration: none; transition: color 0.2s; }
+    .breadcrumb a:hover { color: var(--accent-dark); }
+    .breadcrumb span { margin: 0 0.4rem; opacity: 0.5; }
+
+    /* ─ product hero layout ─ */
+    .prod-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; padding: 2.5rem 0 3.5rem; }
+    @media (max-width: 780px) { .prod-hero { grid-template-columns: 1fr; gap: 2rem; } }
+
+    /* ─ image panel ─ */
+    .prod-img-wrap {
+      position: relative;
+      background: var(--surface-2);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .prod-img-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .prod-img-wrap svg { width: 55%; height: auto; }
+    .prod-img-badges { position: absolute; top: 1rem; left: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem; z-index: 1; }
+
+    /* ─ info panel ─ */
+    .prod-info {}
+    .prod-category-tag {
+      display: inline-block;
+      font-family: 'Raleway', sans-serif; font-size: 0.7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.14em;
+      color: var(--accent-dark); background: var(--surface-2);
+      border: 1.5px solid var(--border); border-radius: 3px;
+      padding: 0.2rem 0.65rem; margin-bottom: 1rem;
+    }
+    .prod-name { font-family: 'Oswald', sans-serif; font-size: 2.1rem; font-weight: 700; text-transform: uppercase; color: var(--text); line-height: 1.1; margin-bottom: 1rem; }
+    .prod-price-row { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 1.5rem; }
+    .prod-price { font-family: 'Raleway', sans-serif; font-size: 2.4rem; font-weight: 700; color: var(--accent-dark); }
+    .prod-desc { font-size: 1rem; color: var(--text-2); line-height: 1.7; margin-bottom: 1.5rem; }
+
+    .prod-detail-block {
+      background: var(--surface-2); border: 2px solid var(--border);
+      border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-bottom: 2rem;
+    }
+    .prod-detail-block h4 {
+      font-family: 'Raleway', sans-serif; font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-2);
+      margin-bottom: 0.6rem;
+    }
+    .prod-detail-block p { font-size: 0.92rem; color: var(--text); line-height: 1.7; }
+
+    .prod-badges-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2rem; }
+
+    .prod-cta-group { display: flex; flex-direction: column; gap: 0.85rem; }
+    .prod-cta-group .btn { justify-content: center; font-size: 1rem; padding: 0.9rem 2rem; }
+    .prod-back { font-family: 'Raleway', sans-serif; font-size: 0.82rem; font-weight: 600; color: var(--text-2); text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; transition: color 0.2s; }
+    .prod-back:hover { color: var(--accent-dark); }
+
+    /* ─ related ─ */
+    .related-section { background: var(--surface); border-top: 2px solid var(--border); padding: 3.5rem 0; }
+
+    /* ─ trust strip ─ */
+    .prod-trust { display: flex; flex-wrap: wrap; gap: 1rem 2rem; padding: 1rem 0 0; border-top: 1.5px solid var(--border); }
+    .prod-trust-item { display: flex; align-items: center; gap: 0.5rem; font-family: 'Raleway', sans-serif; font-size: 0.74rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-2); }
+
+    /* ─ not found ─ */
+    .not-found { text-align: center; padding: 6rem 1rem; }
+    .not-found h2 { font-family: 'Oswald', sans-serif; font-size: 2rem; text-transform: uppercase; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="Menú principal">
+  <div class="nav-inner">
+    <a href="index.html" aria-label="BonePets — inicio" style="display:flex;align-items:center;">
+      <img src="logo.png" alt="BonePets" class="nav-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <span class="nav-logo-text">BonePets</span>
+    </a>
+    <button class="hamburger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-menu" role="list">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="productos.html">Productos</a></li>
+      <li><a href="nosotros.html">Nosotros</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="page-main">
+  <!-- rendered by JS -->
+</main>
+
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <img src="logo.png" alt="BonePets" class="footer-logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="footer-logo-text">BonePets</span>
+        <p class="footer-tagline">Snacks naturales para perros — Fábrica Argentina</p>
+        <div class="footer-contact-items">
+          <a href="https://wa.me/5491159589063" target="_blank" rel="noopener">+54 9 11 5958-9063</a>
+          <a href="mailto:francovu@hotmail.com">francovu@hotmail.com</a>
+          <span>Pasaje Martín Coronado 3887, Villa Domínico</span>
+        </div>
+        <span class="senasa-badge">✓ Habilitados SENASA</span>
+      </div>
+      <div>
+        <p class="footer-col-title">Páginas</p>
+        <ul class="footer-nav">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Categorías</p>
+        <ul class="footer-nav">
+          <li><a href="productos.html">Masticables</a></li>
+          <li><a href="productos.html">Deshidratados</a></li>
+          <li><a href="productos.html">Premios</a></li>
+          <li><a href="productos.html">Combos</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Distribuidores</p>
+        <ul class="footer-nav">
+          <li><a href="contacto.html">Quiero revender</a></li>
+          <li><a href="nosotros.html">Quiénes somos</a></li>
+          <li><a href="https://wa.me/5491159589063?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20distribuidores" target="_blank" rel="noopener">WhatsApp B2B</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="divider" aria-hidden="true">— — — — — — — — — — —</div>
+    <div class="footer-bottom">
+      <p class="footer-legal">BonePets SRL — Fabricantes directos de snacks naturales para perros — Industria Argentina</p>
+      <p class="footer-legal">© 2025 BonePets SRL. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top" aria-label="Volver arriba">↑</button>
+<script src="script.js"></script>
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  const id = Number(params.get('id'));
+  const main = document.getElementById('page-main');
+
+  if (!id) { renderNotFound(); return; }
+
+  const todos = getProductos();
+  const p = todos.find(x => x.id === id);
+  if (!p) { renderNotFound(); return; }
+
+  /* ── meta ── */
+  document.getElementById('page-title').textContent = p.nombre + ' | BonePets';
+  document.getElementById('page-desc').setAttribute('content', p.descripcion);
+
+  /* ── schema ── */
+  const s = document.createElement('script');
+  s.type = 'application/ld+json';
+  s.textContent = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: p.nombre,
+    description: p.descripcion,
+    image: p.imagen || '',
+    brand: { '@type': 'Brand', name: 'BonePets' },
+    offers: {
+      '@type': 'Offer',
+      price: p.precio,
+      priceCurrency: 'ARS',
+      availability: 'https://schema.org/InStock',
+      seller: { '@type': 'Organization', name: 'BonePets SRL' }
+    }
+  });
+  document.head.appendChild(s);
+
+  /* ── thumb ── */
+  const posStyle = p.objectPosition ? ` style="object-position:${p.objectPosition}"` : '';
+  const thumbContent = p.imagen
+    ? `<div class="prod-img-badges">${badgesHTML(p.badges)}</div><img src="${p.imagen}" alt="${p.nombre}"${posStyle}>`
+    : `<div class="prod-img-badges">${badgesHTML(p.badges)}</div>${getCategoryIcon(p.categoria)}`;
+
+  /* ── related ── */
+  const related = todos.filter(x => x.id !== p.id && x.categoria === p.categoria).slice(0, 4);
+  const relatedHTML = related.length ? `
+    <section class="related-section">
+      <div class="container">
+        <p class="section-label">Misma categoría</p>
+        <h2 class="section-title" style="margin-bottom:2rem;">También te puede gustar</h2>
+        <div class="products-grid" role="list">
+          ${related.map(r => renderCard(r, false)).join('')}
+        </div>
+      </div>
+    </section>` : '';
+
+  /* ── render ── */
+  main.innerHTML = `
+    <div style="background:var(--surface-2);border-bottom:2px solid var(--border);">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Inicio</a>
+          <span>›</span>
+          <a href="productos.html">Productos</a>
+          <span>›</span>
+          <span style="color:var(--text);">${p.nombre}</span>
+        </nav>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="prod-hero">
+
+        <div class="prod-img-wrap fade-in">
+          ${thumbContent}
+        </div>
+
+        <div class="prod-info fade-in">
+          <span class="prod-category-tag">${p.categoria}</span>
+          <h1 class="prod-name">${p.nombre}</h1>
+          <div class="prod-price-row">
+            <span style="font-family:'Raleway',sans-serif;font-size:0.78rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:var(--text-2);">Precio mayorista — consultá por WhatsApp</span>
+          </div>
+          <p class="prod-desc">${p.descripcion}</p>
+
+          ${p.detalle ? `
+          <div class="prod-detail-block">
+            <h4>Detalle del producto</h4>
+            <p>${p.detalle}</p>
+          </div>` : ''}
+
+          ${(p.badges||[]).length ? `<div class="prod-badges-row">${badgesHTML(p.badges)}</div>` : ''}
+
+          <div class="prod-cta-group">
+            <a href="${waLink(p.nombre)}" target="_blank" rel="noopener" class="btn btn-wa">
+              <svg width="20" height="20" viewBox="0 0 26 26" fill="none" aria-hidden="true" style="flex-shrink:0;">
+                <path d="M13 2C7 2 2 7 2 13c0 2 .6 3.9 1.6 5.4L2 24l5.8-1.5C9.3 23.5 11.1 24 13 24c6 0 11-4.9 11-11S19 2 13 2z" fill="#fff" opacity="0.9"/>
+                <path d="M9 10.5h8M9 14h6" stroke="#25D366" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              Consultar precio mayorista
+            </a>
+            <a href="productos.html" class="prod-back">← Volver al catálogo</a>
+          </div>
+
+          <div class="prod-trust">
+            <span class="prod-trust-item">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1l1.8 3.6L14 5.4l-3 2.9.7 4.1L8 10.4l-3.7 2 .7-4.1L2 5.4l4.2-.8z" fill="#FFE737"/></svg>
+              Sin conservantes
+            </span>
+            <span class="prod-trust-item">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="8" width="14" height="7" rx="1.5" fill="#FFE737"/><rect x="4" y="5" width="2.5" height="5" fill="#CCBA00"/><rect x="6.75" y="3" width="2.5" height="7" fill="#CCBA00"/><rect x="9.5" y="6" width="2.5" height="4" fill="#CCBA00"/></svg>
+              Fábrica propia
+            </span>
+            <span class="prod-trust-item">
+              <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><rect width="16" height="12" rx="1.5" fill="white" stroke="#ddd" stroke-width="0.5"/><rect width="16" height="3.5" fill="#74ACDF"/><rect y="8.5" width="16" height="3.5" fill="#74ACDF"/><circle cx="8" cy="6" r="2" fill="#F6B40E"/></svg>
+              Industria Argentina
+            </span>
+            <span class="prod-trust-item">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M1 8h8v4H1zM9 5l4 3v4H9z" fill="#FFE737" stroke="#CCBA00" stroke-width="0.8"/><circle cx="3.5" cy="13" r="1.5" fill="#1A1A1A"/><circle cx="11" cy="13" r="1.5" fill="#1A1A1A"/></svg>
+              Envío a todo el país
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    ${relatedHTML}
+  `;
+
+  observeFadeIn();
+
+  function renderNotFound() {
+    main.innerHTML = `
+      <div class="container not-found">
+        <h2>Producto no encontrado</h2>
+        <p style="color:var(--text-2);margin-bottom:2rem;">El producto que buscás no existe o fue eliminado.</p>
+        <a href="productos.html" class="btn btn-primary">Ver todos los productos →</a>
+      </div>`;
+  }
+})();
+</script>
+</body>
+</html>

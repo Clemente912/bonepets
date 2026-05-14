@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Kit — BonePets Design System</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Raleway:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      --bg:          #FFFCF5;
+      --surface:     #F7F2E8;
+      --surface-2:   #EDE5D0;
+      --nav-bg:      #FFE737;
+      --dark:        #1A1A1A;
+      --accent:      #FFE737;
+      --accent-dark: #CCBA00;
+      --text:        #1C1208;
+      --text-2:      #6B5C40;
+      --border:      #DDD3BC;
+      --red:         #C0392B;
+      --whatsapp:    #25D366;
+      --wa-dark:     #128C7E;
+      --radius:      6px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body { font-family: 'Nunito', system-ui, sans-serif; background: #F0EBE0; color: var(--text); line-height: 1.6; }
+
+    /* ── Layout ── */
+    .kit-wrap { max-width: 960px; margin: 0 auto; padding: 3rem 1.5rem 6rem; }
+
+    /* ── Header ── */
+    .kit-header { margin-bottom: 4rem; padding-bottom: 2rem; border-bottom: 3px solid var(--dark); }
+    .kit-logo { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .kit-logo-mark {
+      width: 56px; height: 56px; background: var(--accent); border: 3px solid var(--dark);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--dark);
+      letter-spacing: 0.04em;
+    }
+    .kit-logo-text { font-family: 'Oswald', sans-serif; font-size: 2rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kit-title { font-family: 'Raleway', sans-serif; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: var(--text-2); margin-bottom: 0.5rem; }
+    .kit-subtitle { font-family: 'Oswald', sans-serif; font-size: 1.8rem; font-weight: 400; text-transform: uppercase; color: var(--text-2); }
+
+    /* ── Section ── */
+    .kit-section { margin-bottom: 4rem; }
+    .kit-section-label {
+      font-family: 'Raleway', sans-serif; font-size: 0.68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.22em; color: var(--text-2);
+      margin-bottom: 0.35rem;
+    }
+    .kit-section-title {
+      font-family: 'Oswald', sans-serif; font-size: 1.4rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.03em; color: var(--text);
+      margin-bottom: 1.75rem; padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    /* ── Color swatches ── */
+    .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; }
+    .swatch { border-radius: var(--radius); overflow: hidden; border: 1.5px solid rgba(0,0,0,0.1); }
+    .swatch-color { height: 80px; }
+    .swatch-info { background: #fff; padding: 0.65rem 0.75rem; }
+    .swatch-name { font-family: 'Oswald', sans-serif; font-size: 0.82rem; text-transform: uppercase; font-weight: 600; color: var(--text); margin-bottom: 0.2rem; }
+    .swatch-hex { font-family: 'Raleway', sans-serif; font-size: 0.72rem; font-weight: 600; color: var(--text-2); letter-spacing: 0.08em; }
+    .swatch-var { font-family: 'Raleway', sans-serif; font-size: 0.65rem; color: var(--text-2); opacity: 0.7; }
+
+    /* ── Typography ── */
+    .type-sample { background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 1.5rem 2rem; margin-bottom: 1rem; }
+    .type-meta { font-family: 'Raleway', sans-serif; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.16em; color: var(--text-2); margin-bottom: 0.6rem; display: flex; gap: 1.5rem; }
+    .type-meta span { }
+
+    .t-h1 { font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.1; font-size: clamp(2rem, 5.5vw, 4rem); color: var(--text); }
+    .t-h2 { font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.1; font-size: clamp(1.6rem, 3.5vw, 2.6rem); color: var(--text); }
+    .t-h3 { font-family: 'Oswald', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.1; font-size: clamp(1.1rem, 2.2vw, 1.5rem); color: var(--text); }
+    .t-label { font-family: 'Raleway', sans-serif; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent-dark); }
+    .t-body { font-family: 'Nunito', sans-serif; font-size: 1rem; color: var(--text); line-height: 1.65; }
+    .t-body-sm { font-family: 'Nunito', sans-serif; font-size: 0.88rem; color: var(--text-2); line-height: 1.65; }
+    .t-caption { font-family: 'Raleway', sans-serif; font-size: 0.72rem; font-weight: 600; color: var(--text-2); letter-spacing: 0.08em; }
+
+    /* ── Buttons ── */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: 'Raleway', sans-serif; font-size: 0.82rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.14em;
+      padding: 0.6rem 1.4rem; border-radius: var(--radius);
+      cursor: pointer; border: none; text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--accent); color: #1C1208; border: 2px solid var(--accent); }
+    .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+    .btn-outline { background: transparent; color: var(--text); border: 2px solid var(--text); }
+    .btn-dark { background: var(--dark); color: var(--accent); border: 2px solid var(--dark); }
+    .btn-wa { background: var(--whatsapp); color: #fff; border: 2px solid var(--wa-dark); }
+    .btn-danger { background: var(--red); color: #fff; border: 2px solid #922b21; }
+
+    /* ── Badges ── */
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .badge {
+      font-family: 'Raleway', sans-serif; font-size: 0.6rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.12em;
+      padding: 0.2rem 0.55rem; border-radius: 3px;
+    }
+    .badge-yellow { background: var(--accent); color: #1C1208; }
+    .badge-dark   { background: var(--dark);   color: var(--accent); }
+    .badge-red    { background: var(--red);     color: #fff; }
+
+    /* ── Icons ── */
+    .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 1rem; }
+    .icon-item {
+      background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius);
+      padding: 1.25rem 0.75rem; text-align: center;
+    }
+    .icon-item svg { display: block; margin: 0 auto 0.6rem; }
+    .icon-item p { font-family: 'Raleway', sans-serif; font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-2); }
+
+    /* ── Category SVGs ── */
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; }
+    .cat-item {
+      background: var(--surface-2); border: 1.5px solid var(--border); border-radius: var(--radius);
+      padding: 1.5rem 1rem; text-align: center;
+    }
+    .cat-item svg { width: 80px; height: 64px; display: block; margin: 0 auto 0.75rem; }
+    .cat-item p { font-family: 'Oswald', sans-serif; font-size: 0.75rem; text-transform: uppercase; font-weight: 600; color: var(--text); }
+
+    /* ── Spacing & Radius ── */
+    .token-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+    .token-item { background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 1rem; }
+    .token-demo { background: var(--accent); margin-bottom: 0.75rem; }
+    .token-name { font-family: 'Oswald', sans-serif; font-size: 0.8rem; text-transform: uppercase; font-weight: 600; color: var(--text); margin-bottom: 0.2rem; }
+    .token-val { font-family: 'Raleway', sans-serif; font-size: 0.68rem; font-weight: 600; color: var(--text-2); }
+
+    /* ── Form elements ── */
+    .form-demo { display: flex; flex-direction: column; gap: 1rem; max-width: 420px; }
+    .form-group label { display: block; font-family: 'Raleway', sans-serif; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text); margin-bottom: 0.4rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 0.65rem 0.9rem;
+      font-family: 'Nunito', sans-serif; font-size: 0.95rem; color: var(--text);
+      background: var(--bg); border: 2px solid var(--border); border-radius: var(--radius);
+      outline: none; transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent-dark); }
+    .form-group textarea { min-height: 90px; resize: vertical; }
+
+    /* ── Divider ── */
+    .kit-divider { font-family: 'Oswald', sans-serif; color: var(--border); text-align: center; margin: 3rem 0; font-size: 1rem; letter-spacing: 0.3em; }
+
+    /* ── Senasa badge ── */
+    .senasa-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-family: 'Raleway', sans-serif; font-size: 0.65rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.12em; color: #2E7D32;
+      background: #E8F5E9; border: 1.5px solid #A5D6A7;
+      padding: 0.25rem 0.65rem; border-radius: 3px;
+    }
+
+    /* ── Card sample ── */
+    .card-sample {
+      background: var(--bg); border: 2px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; max-width: 240px;
+    }
+    .card-thumb {
+      background: var(--surface-2); height: 160px; position: relative;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-thumb svg { width: 80px; height: 64px; }
+    .card-badges { position: absolute; top: 0.6rem; left: 0.6rem; display: flex; gap: 0.3rem; flex-wrap: wrap; }
+    .card-body { padding: 1rem; }
+    .card-name { font-family: 'Oswald', sans-serif; font-size: 1rem; font-weight: 700; text-transform: uppercase; color: var(--text); margin-bottom: 0.35rem; }
+    .card-desc { font-family: 'Nunito', sans-serif; font-size: 0.82rem; color: var(--text-2); line-height: 1.55; margin-bottom: 0; }
+    .card-foot { padding: 0.75rem 1rem; border-top: 1.5px solid var(--border); }
+    .card-foot .btn { width: 100%; justify-content: center; font-size: 0.78rem; padding: 0.45rem 1rem; }
+  </style>
+</head>
+<body>
+<div class="kit-wrap">
+
+  <!-- HEADER -->
+  <div class="kit-header">
+    <div class="kit-logo">
+      <div class="kit-logo-mark">BP</div>
+      <span class="kit-logo-text">BonePets</span>
+    </div>
+    <p class="kit-title">Design System</p>
+    <p class="kit-subtitle">UI Kit — v1.0 · Mayo 2025</p>
+  </div>
+
+  <!-- COLORES -->
+  <div class="kit-section">
+    <p class="kit-section-label">Sistema de diseño</p>
+    <h2 class="kit-section-title">Paleta de colores</h2>
+    <div class="color-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FFE737;"></div>
+        <div class="swatch-info">
+          <p class="swatch-name">Amarillo</p>
+          <p class="swatch-hex">#FFE737</p>
+          <p class="swatch-var">--accent / --nav-bg</p>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#CCBA00;border-bottom:1px solid #eee;"></div>
+        <div class="swatch-info">
+          <p class="swatch-name">Amarillo oscuro</p>
+          <p class="swatch-hex">#CCBA00</p>
+          <p class="swatch-var">--accent-dark</p>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#1C1208;"></div>
+        <div class="swatch-info">
+          <p class="swatch-name">Texto</p>
+          <p class="swatch-hex">#1C1208</p>
+          <p class="swatch-var">--text</p>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#6B5C40;"></div>
+        <div class="swatch-info">
+          <p class="swatch-name">Texto secundario</p>
+          <p class="swatch-hex">#6B5C40</p>
+          <p class="swatch-var">--text-2</p>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FFFCF5;border-bottom:1px solid #eee;"></div>
+        <div class="swatch-info">
+          <p class="swatch-name">Fondo</p>
+          <p class="swatch-hex">#FFFCF5</p>
+          <p class="swatch-var">--bg</p>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#F7F2E8;border-bottom:1px solid #eee;"></div>
+        <div class="swatch-info">
+          <p class="swatch-name">Surface</p>
+          <p class="swatch-hex">#F7F2E8</p>
+          <p class="swatch-var">--surface</p>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#EDE5D0;border-bottom:1px solid #eee;"></div>
+        <div class="swatch-info">
+          <p class="swatch-name">Surface 2</p>
+          <p class="swatch-hex">#EDE5D0</p>
+          <p class="swatch-var">--surface-2</p>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#DDD3BC;border-bottom:1px solid #eee;"></div>
+        <div class="swatch-info">
+          <p class="swatch-name">Borde</p>
+          <p class="swatch-hex">#DDD3BC</p>
+          <p class="swatch-var">--border</p>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#1A1A1A;"></div>
+        <div class="swatch-info">
+          <p class="swatch-name">Oscuro</p>
+          <p class="swatch-hex">#1A1A1A</p>
+          <p class="swatch-var">--dark</p>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#C0392B;"></div>
+        <div class="swatch-info">
+          <p class="swatch-name">Rojo</p>
+          <p class="swatch-hex">#C0392B</p>
+          <p class="swatch-var">--red</p>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#25D366;"></div>
+        <div class="swatch-info">
+          <p class="swatch-name">WhatsApp</p>
+          <p class="swatch-hex">#25D366</p>
+          <p class="swatch-var">--whatsapp</p>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#128C7E;"></div>
+        <div class="swatch-info">
+          <p class="swatch-name">WA oscuro</p>
+          <p class="swatch-hex">#128C7E</p>
+          <p class="swatch-var">--wa-dark</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kit-divider">— — — — — — —</div>
+
+  <!-- TIPOGRAFÍA -->
+  <div class="kit-section">
+    <p class="kit-section-label">Sistema de diseño</p>
+    <h2 class="kit-section-title">Tipografías</h2>
+
+    <div class="type-sample">
+      <div class="type-meta"><span>Oswald 700</span><span>Títulos / Headings</span><span>UPPERCASE</span></div>
+      <p class="t-h1">BonePets</p>
+    </div>
+
+    <div class="type-sample">
+      <div class="type-meta"><span>Oswald 700</span><span>H1 — clamp(2rem → 4rem)</span></div>
+      <p class="t-h1">Distribuí BonePets<br><em style="font-style:italic;">en tu negocio.</em></p>
+    </div>
+
+    <div class="type-sample">
+      <div class="type-meta"><span>Oswald 700</span><span>H2 — clamp(1.6rem → 2.6rem)</span></div>
+      <p class="t-h2">Snacks naturales sin conservantes</p>
+    </div>
+
+    <div class="type-sample">
+      <div class="type-meta"><span>Oswald 700</span><span>H3 — clamp(1.1rem → 1.5rem)</span></div>
+      <p class="t-h3">Precio directo de fábrica</p>
+    </div>
+
+    <div class="type-sample">
+      <div class="type-meta"><span>Raleway 700</span><span>Section label — 0.72rem · uppercase · ls 0.2em</span></div>
+      <p class="t-label">— Catálogo mayorista</p>
+    </div>
+
+    <div class="type-sample">
+      <div class="type-meta"><span>Nunito 400</span><span>Body — 1rem · line-height 1.65</span></div>
+      <p class="t-body">Somos fabricantes con 30 años de trayectoria. Trabajamos con pet shops, veterinarias y distribuidores de todo el país. Precios directos, sin intermediarios.</p>
+    </div>
+
+    <div class="type-sample">
+      <div class="type-meta"><span>Nunito 400</span><span>Body small — 0.88rem · color text-2</span></div>
+      <p class="t-body-sm">Pasaje Martín Coronado 3887, Villa Domínico, Partido de Avellaneda, Provincia de Buenos Aires.</p>
+    </div>
+
+    <div class="type-sample">
+      <div class="type-meta"><span>Raleway 600</span><span>Caption / meta — 0.72rem</span></div>
+      <p class="t-caption">Envío a todo el país · Fabricado en Argentina · Sin conservantes</p>
+    </div>
+  </div>
+
+  <div class="kit-divider">— — — — — — —</div>
+
+  <!-- BOTONES -->
+  <div class="kit-section">
+    <p class="kit-section-label">Sistema de diseño</p>
+    <h2 class="kit-section-title">Botones</h2>
+    <div class="btn-row">
+      <a class="btn btn-primary">Consultar precio →</a>
+      <a class="btn btn-outline">Ver catálogo →</a>
+      <a class="btn btn-dark">Panel admin</a>
+      <a class="btn btn-wa">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.5 2C6.261 2 2 6.261 2 11.5c0 1.715.456 3.323 1.254 4.713L2 22l5.95-1.226A9.456 9.456 0 0011.5 21C16.739 21 21 16.739 21 11.5S16.739 2 11.5 2z"/></svg>
+        WhatsApp
+      </a>
+      <a class="btn btn-danger">Eliminar</a>
+    </div>
+    <br>
+    <div style="background:var(--dark);padding:1.5rem 1.25rem;border-radius:var(--radius);display:inline-flex;gap:1rem;flex-wrap:wrap;">
+      <a class="btn btn-primary" style="font-size:1rem;padding:0.75rem 2rem;">Consultar precios mayoristas</a>
+      <a class="btn btn-outline" style="color:#FFFCF5;border-color:#FFFCF5;">Saber más</a>
+    </div>
+  </div>
+
+  <div class="kit-divider">— — — — — — —</div>
+
+  <!-- BADGES -->
+  <div class="kit-section">
+    <p class="kit-section-label">Sistema de diseño</p>
+    <h2 class="kit-section-title">Badges / Etiquetas</h2>
+    <div class="badge-row">
+      <span class="badge badge-yellow">Dental</span>
+      <span class="badge badge-yellow">Larga duración</span>
+      <span class="badge badge-yellow">Proteína</span>
+      <span class="badge badge-yellow">Articular</span>
+      <span class="badge badge-yellow">Combo</span>
+      <span class="badge badge-yellow">Magro</span>
+      <span class="badge badge-yellow">Premio</span>
+      <span class="badge badge-dark">Sin conservantes</span>
+      <span class="badge badge-dark">Senior</span>
+      <span class="badge badge-dark">Colágeno</span>
+      <span class="badge badge-dark">Varios sabores</span>
+      <span class="badge badge-red">Proteína alta</span>
+      <span class="badge badge-red">Ahorrás 15%</span>
+      <span class="badge badge-red">Entrenamiento</span>
+    </div>
+    <br>
+    <span class="senasa-badge">✓ Habilitados SENASA</span>
+  </div>
+
+  <div class="kit-divider">— — — — — — —</div>
+
+  <!-- ICONOGRAFÍA UI -->
+  <div class="kit-section">
+    <p class="kit-section-label">Sistema de diseño</p>
+    <h2 class="kit-section-title">Iconografía UI (Lucide style · stroke 1.75 · 24×24)</h2>
+    <div class="icon-grid">
+
+      <div class="icon-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#CCBA00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/><path d="M9 9h.01M13 9h.01M9 13h.01M13 13h.01"/>
+        </svg>
+        <p>Fábrica</p>
+      </div>
+
+      <div class="icon-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#CCBA00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+        <p>Precio</p>
+      </div>
+
+      <div class="icon-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#CCBA00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 17H3a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11v12H5Z"/>
+          <path d="M14 8h4l3 5v4h-7V8Z"/>
+          <circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>
+        </svg>
+        <p>Envío</p>
+      </div>
+
+      <div class="icon-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#CCBA00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <p>Equipo</p>
+      </div>
+
+      <div class="icon-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#CCBA00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        <p>Calidad</p>
+      </div>
+
+      <div class="icon-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#CCBA00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+          <path d="M4 22h16"/>
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+        </svg>
+        <p>Marca</p>
+      </div>
+
+      <div class="icon-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#CCBA00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 8v4l3 3"/>
+        </svg>
+        <p>Horario</p>
+      </div>
+
+      <div class="icon-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#CCBA00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        <p>Email</p>
+      </div>
+
+      <div class="icon-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#CCBA00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <p>Ubicación</p>
+      </div>
+
+      <div class="icon-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#CCBA00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+        <p>Actividad</p>
+      </div>
+
+      <div class="icon-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#CCBA00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <p>Tiempo</p>
+      </div>
+
+      <div class="icon-item">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#CCBA00" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+        </svg>
+        <p>Favorito</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="kit-divider">— — — — — — —</div>
+
+  <!-- CATEGORY ICONS -->
+  <div class="kit-section">
+    <p class="kit-section-label">Sistema de diseño</p>
+    <h2 class="kit-section-title">Íconos de categorías (producto cards)</h2>
+    <div class="cat-grid">
+
+      <div class="cat-item">
+        <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="rotate(-12,50,40)">
+            <circle cx="25" cy="28" r="14" fill="#CCBA00"/>
+            <circle cx="25" cy="52" r="14" fill="#CCBA00"/>
+            <circle cx="75" cy="28" r="14" fill="#CCBA00"/>
+            <circle cx="75" cy="52" r="14" fill="#CCBA00"/>
+            <rect x="25" y="26" width="50" height="28" rx="4" fill="#FFE737"/>
+            <ellipse cx="50" cy="40" rx="12" ry="6" fill="#E8D400" opacity="0.5"/>
+          </g>
+        </svg>
+        <p>Masticables</p>
+      </div>
+
+      <div class="cat-item">
+        <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="18" width="22" height="44" rx="6" fill="#8B2E2E" transform="rotate(-8,25,40)"/>
+          <rect x="36" y="14" width="22" height="44" rx="6" fill="#A83232" transform="rotate(4,47,36)"/>
+          <rect x="58" y="20" width="20" height="40" rx="6" fill="#8B2E2E" transform="rotate(-4,68,40)"/>
+          <line x1="16" y1="30" x2="34" y2="30" stroke="#C84040" stroke-width="2" transform="rotate(-8,25,40)" stroke-linecap="round"/>
+          <line x1="16" y1="40" x2="34" y2="40" stroke="#C84040" stroke-width="2" transform="rotate(-8,25,40)" stroke-linecap="round"/>
+        </svg>
+        <p>Deshidratados</p>
+      </div>
+
+      <div class="cat-item">
+        <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="50,8 58,32 84,32 63,48 71,72 50,57 29,72 37,48 16,32 42,32" fill="#FFE737" stroke="#CCBA00" stroke-width="2"/>
+          <polygon points="50,18 56,34 74,34 60,44 66,62 50,52 34,62 40,44 26,34 44,34" fill="#FFE066"/>
+        </svg>
+        <p>Premios</p>
+      </div>
+
+      <div class="cat-item">
+        <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="15" y="42" width="70" height="30" rx="4" fill="#2C1A0E"/>
+          <rect x="10" y="33" width="80" height="14" rx="4" fill="#FFE737"/>
+          <rect x="44" y="33" width="12" height="39" fill="#E8D400"/>
+          <path d="M32 33 Q32 18 50 18 Q68 18 68 33" fill="none" stroke="#CCBA00" stroke-width="3.5" stroke-linecap="round"/>
+          <rect x="18" y="50" width="16" height="10" rx="2" fill="#FFE737" opacity="0.25"/>
+          <rect x="66" y="50" width="16" height="10" rx="2" fill="#FFE737" opacity="0.25"/>
+        </svg>
+        <p>Combos</p>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="kit-divider">— — — — — — —</div>
+
+  <!-- COMPONENTES -->
+  <div class="kit-section">
+    <p class="kit-section-label">Sistema de diseño</p>
+    <h2 class="kit-section-title">Componentes</h2>
+
+    <p style="font-family:'Raleway',sans-serif;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:var(--text-2);margin-bottom:1rem;">Product Card</p>
+    <div class="card-sample">
+      <div class="card-thumb">
+        <div class="card-badges">
+          <span class="badge badge-yellow">Dental</span>
+          <span class="badge badge-dark">Larga duración</span>
+        </div>
+        <svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g transform="rotate(-12,50,40)">
+            <circle cx="25" cy="28" r="14" fill="#CCBA00"/>
+            <circle cx="25" cy="52" r="14" fill="#CCBA00"/>
+            <circle cx="75" cy="28" r="14" fill="#CCBA00"/>
+            <circle cx="75" cy="52" r="14" fill="#CCBA00"/>
+            <rect x="25" y="26" width="50" height="28" rx="4" fill="#FFE737"/>
+          </g>
+        </svg>
+      </div>
+      <div class="card-body">
+        <p class="card-name">Huesos de Cuero Natural</p>
+        <p class="card-desc">Masticable de larga duración. Ideal para higiene dental y ansiedad.</p>
+      </div>
+      <div class="card-foot">
+        <a class="btn btn-primary card-btn" style="width:100%;justify-content:center;font-size:0.78rem;padding:0.45rem 1rem;display:flex;">Consultar precio →</a>
+      </div>
+    </div>
+
+    <br><br>
+
+    <p style="font-family:'Raleway',sans-serif;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:var(--text-2);margin-bottom:1rem;">Formulario</p>
+    <div class="form-demo">
+      <div class="form-group">
+        <label>Nombre</label>
+        <input type="text" placeholder="Tu nombre">
+      </div>
+      <div class="form-group">
+        <label>Tipo de negocio</label>
+        <select>
+          <option>Pet shop</option>
+          <option>Veterinaria</option>
+          <option>Distribuidor</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Mensaje</label>
+        <textarea placeholder="Contanos qué productos te interesan…"></textarea>
+      </div>
+      <a class="btn btn-primary" style="width:100%;justify-content:center;">Enviar mensaje →</a>
+    </div>
+  </div>
+
+  <div class="kit-divider">— — — — — — —</div>
+
+  <!-- TOKENS -->
+  <div class="kit-section">
+    <p class="kit-section-label">Sistema de diseño</p>
+    <h2 class="kit-section-title">Tokens de espaciado y forma</h2>
+    <div class="token-grid">
+
+      <div class="token-item">
+        <div class="token-demo" style="height:4px;border-radius:0;margin-bottom:0.75rem;"></div>
+        <p class="token-name">Border small</p>
+        <p class="token-val">1.5px solid</p>
+      </div>
+      <div class="token-item">
+        <div class="token-demo" style="height:4px;border-radius:0;margin-bottom:0.75rem;background:#DDD3BC;"></div>
+        <p class="token-name">Border regular</p>
+        <p class="token-val">2px solid --border</p>
+      </div>
+      <div class="token-item">
+        <div class="token-demo" style="height:6px;border-radius:0;margin-bottom:0.75rem;background:#1C1208;"></div>
+        <p class="token-name">Border accent</p>
+        <p class="token-val">3px solid --dark</p>
+      </div>
+      <div class="token-item">
+        <div class="token-demo" style="height:32px;border-radius:6px;margin-bottom:0.75rem;"></div>
+        <p class="token-name">Border radius</p>
+        <p class="token-val">--radius: 6px</p>
+      </div>
+      <div class="token-item">
+        <div style="display:flex;gap:6px;margin-bottom:0.75rem;">
+          <div style="background:var(--accent);height:20px;width:20px;border-radius:3px;"></div>
+          <div style="background:var(--accent);height:20px;width:40px;border-radius:3px;"></div>
+          <div style="background:var(--accent);height:20px;width:60px;border-radius:3px;"></div>
+        </div>
+        <p class="token-name">Gap</p>
+        <p class="token-val">0.5 / 1 / 1.5 / 2rem</p>
+      </div>
+      <div class="token-item">
+        <div style="background:var(--accent);height:32px;margin-bottom:0.75rem;border-radius:var(--radius);"></div>
+        <p class="token-name">Container</p>
+        <p class="token-val">max-width: 1180px</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="border-top:3px solid var(--dark);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+    <div>
+      <p style="font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;font-size:1rem;">BonePets — UI Kit v1.0</p>
+      <p style="font-family:'Raleway',sans-serif;font-size:0.72rem;font-weight:600;color:var(--text-2);">Uso interno · No indexar · Mayo 2025</p>
+    </div>
+    <a href="index.html" style="font-family:'Raleway',sans-serif;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;color:var(--text-2);text-decoration:none;">← Volver al sitio</a>
+  </div>
+
+</div>
+</body>
+</html>
